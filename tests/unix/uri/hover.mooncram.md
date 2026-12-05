@@ -1,10 +1,10 @@
 # uri hover
 
 ```mooncram
-$ moonx '../../../scripts/run-moon-ide.mbtx' hover 'Uri' --loc 'uri.mbt:54:12'
-/// - path: hierarchical path to resource
+$ moonx '../../../scripts/run-moon-ide.mbtx' hover 'Uri' --loc 'uri.mbt:55:12'
 /// - query: additional parameters
 /// - fragment: reference to a secondary resource
+#derive(ToJson)
 pub struct Uri {
            ^^^
            ```moonbit
@@ -76,9 +76,9 @@ pub struct Uri {
 ```
 
 ````mooncram
-$ moonx '../../../scripts/run-moon-ide.mbtx' hover 'scheme' --loc 'uri.mbt:55:3'
-/// - query: additional parameters
+$ moonx '../../../scripts/run-moon-ide.mbtx' hover 'scheme' --loc 'uri.mbt:56:3'
 /// - fragment: reference to a secondary resource
+#derive(ToJson)
 pub struct Uri {
   scheme : String?
   ^^^^^^
