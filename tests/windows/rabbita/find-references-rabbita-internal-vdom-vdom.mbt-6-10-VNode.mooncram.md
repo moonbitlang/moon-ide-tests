@@ -10,47 +10,47 @@ Found 70 references for symbol 'VNode':
   | 
   | ///|
 
-<WORKDIR>/rabbita\html\html.mbt:10:28-10:33:
-   | ///|
+<WORKDIR>/rabbita\html\html.mbt:11:28-11:33:
    | /// An HTML value produced by the constructors in this package.
+   | #derive(Eq)
    | #alias(T)
-10 | pub(all) struct Html(@vdom.VNode) derive(Eq)
+11 | pub(all) struct Html(@vdom.VNode)
    |                            ^^^^^
    | 
    | ///|
 
-<WORKDIR>/rabbita\html\html.mbt:16:51-16:56:
+<WORKDIR>/rabbita\html\html.mbt:17:51-17:56:
    | pub extend Html with Eq::{equal, not_equal}
    | 
    | ///|
-16 | pub fn Html::to_virtual_dom(self : Html) -> @vdom.VNode {
+17 | pub fn Html::to_virtual_dom(self : Html) -> @vdom.VNode {
    |                                                   ^^^^^
    |   self.0
    | }
 
-<WORKDIR>/rabbita\html\html.mbt:21:38-21:43:
+<WORKDIR>/rabbita\html\html.mbt:22:38-22:43:
    | }
    | 
    | ///|
-21 | pub fn Html::from_vnode(vdom : @vdom.VNode) -> Html {
+22 | pub fn Html::from_vnode(vdom : @vdom.VNode) -> Html {
    |                                      ^^^^^
    |   Html(vdom)
    | }
 
-<WORKDIR>/rabbita\html\html.mbt:61:9-61:14:
+<WORKDIR>/rabbita\html\html.mbt:62:9-62:14:
    | 
    | ///|
    | pub fn fragment(children : Array[Html]) -> Html {
-61 |   @vdom.VNode::fragment(children.map(x => x.0))
+62 |   @vdom.VNode::fragment(children.map(x => x.0))
    |         ^^^^^
    | }
    | 
 
-<WORKDIR>/rabbita\html\html.mbt:881:9-881:14:
+<WORKDIR>/rabbita\html\html.mbt:882:9-882:14:
     |   push_style(style, attrs)
     |   push_class(class, attrs)
     |   push_id(id, attrs)
-881 |   @vdom.VNode::link(attrs.to_props(), children, escape~)
+882 |   @vdom.VNode::link(attrs.to_props(), children, escape~)
     |         ^^^^^
     | }
     | 
@@ -71,164 +71,164 @@ Found 70 references for symbol 'VNode':
    | 
    | ///|
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:174:23-174:28:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:177:23-177:28:
     | #cfg(target="js")
     | fn insert_children(
     |   node : @dom.Node,
-174 |   children : Children[VNode],
+177 |   children : Children[VNode],
     |                       ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:206:4-206:9:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:209:4-209:9:
     | 
     | ///|
     | #cfg(target="js")
-206 | fn VNode::insert(
+209 | fn VNode::insert(
     |    ^^^^^
     |   self : Self,
     |   scheduler : &Scheduler,
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:269:36-269:41:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:272:36-272:41:
     | 
     | ///|
     | #cfg(target="js")
-269 | fn INode::to_vnode(self : Self) -> VNode {
+272 | fn INode::to_vnode(self : Self) -> VNode {
     |                                    ^^^^^
     |   match self {
     |     Elem(tag, mounted_props, children, namespace_uri~, _) =>
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:286:35-286:40:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:289:35-289:40:
     | 
     | ///|
     | #cfg(target="js")
-286 | fn VDom::to_vnode(self : Self) -> VNode {
+289 | fn VDom::to_vnode(self : Self) -> VNode {
     |                                   ^^^^^
     |   self.inode.to_vnode()
     | }
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:315:41-315:46:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:318:41-318:46:
     | 
     | ///|
     | #cfg(target="js")
-315 | pub fn VDom::update(self : Self, root : VNode, scheduler : &Scheduler) -> Unit {
+318 | pub fn VDom::update(self : Self, root : VNode, scheduler : &Scheduler) -> Unit {
     |                                         ^^^^^
     |   self.inode = diff_document(
     |     self.inode,
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:334:11-334:16:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:337:11-337:16:
     | ///|
     | #cfg(target="js")
     | pub fn VDom::initialize_with_hydration(
-334 |   vnode : VNode,
+337 |   vnode : VNode,
     |           ^^^^^
     |   scheduler : &Scheduler,
     | ) -> VDom {
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:364:11-364:16:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:367:11-367:16:
     | ///|
     | #cfg(target="js")
     | pub fn VDom::initialize(
-364 |   vnode : VNode,
+367 |   vnode : VNode,
     |           ^^^^^
     |   scheduler : &Scheduler,
     |   target_element_id? : String,
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:457:9-457:14:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:460:9-460:14:
     | #cfg(target="js")
     | fn diff_document(
     |   old : INode,
-457 |   new : VNode,
+460 |   new : VNode,
     |         ^^^^^
     |   scheduler : &Scheduler,
     |   container? : @dom.Element,
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:538:9-538:14:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:541:9-541:14:
     | #cfg(target="js")
     | fn diff_node(
     |   old : INode,
-538 |   new : VNode,
+541 |   new : VNode,
     |         ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
 
-<WORKDIR>/rabbita\internal\vdom\diff.mbt:684:18-684:23:
+<WORKDIR>/rabbita\internal\vdom\diff.mbt:687:18-687:23:
     | #cfg(target="js")
     | fn diff_children(
     |   old : Children[INode],
-684 |   new : Children[VNode],
+687 |   new : Children[VNode],
     |                  ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:19:25-19:30:
-   | /// identity-bearing attributes of `meta`, `link`, and `script` are also checked to
-   | /// avoid claiming the wrong same-tag sibling while skipping externally injected nodes.
-   | #cfg(target="js")
-19 | fn node_matches(vnode : VNode, node : @dom.Node) -> Bool {
-   |                         ^^^^^
-   |   fn element_identity_matches(
-   |     element : @dom.Element,
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:9:25-9:30:
+  | /// identity-bearing attributes of `meta`, `link`, and `script` are also checked to
+  | /// avoid claiming the wrong same-tag sibling while skipping externally injected nodes.
+  | #cfg(target="js")
+9 | fn node_matches(vnode : VNode, node : @dom.Node) -> Bool {
+  |                         ^^^^^
+  |   fn element_identity_matches(
+  |     element : @dom.Element,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:87:11-87:16:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:77:11-77:16:
    | /// Finds a DOM node that `vnode` can claim without crossing `boundary`.
    | #cfg(target="js")
    | fn find_hydratable(
-87 |   vnode : VNode,
+77 |   vnode : VNode,
    |           ^^^^^
    |   current : @dom.Node?,
    |   boundary : @dom.Node?,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:111:11-111:16:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:101:11-101:16:
     | ///|
     | #cfg(target="js")
     | fn recover_mismatch(
-111 |   vnode : VNode,
+101 |   vnode : VNode,
     |           ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:153:23-153:28:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:143:23-143:28:
     | fn hydrate_existing_element(
     |   tag : String,
     |   props : Props,
-153 |   children : Children[VNode],
+143 |   children : Children[VNode],
     |                       ^^^^^
     |   namespace_uri : String?,
     |   element : @dom.Element,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:189:20-189:25:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:179:20-179:25:
     | ///|
     | #cfg(target="js")
     | fn hydrate_fragment(
-189 |   children : Array[VNode],
+179 |   children : Array[VNode],
     |                    ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:271:11-271:16:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:261:11-261:16:
     | ///|
     | #cfg(target="js")
     | fn hydrate_node(
-271 |   vnode : VNode,
+261 |   vnode : VNode,
     |           ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:339:23-339:28:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:331:23-331:28:
     | ///|
     | #cfg(target="js")
     | fn hydrate_children(
-339 |   children : Children[VNode],
+331 |   children : Children[VNode],
     |                       ^^^^^
     |   current : @dom.Node?,
     |   scheduler : &Scheduler,
 
-<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:393:11-393:16:
+<WORKDIR>/rabbita\internal\vdom\hydrate.mbt:385:11-385:16:
     | ///|
     | #cfg(target="js")
     | fn hydrate_root(
-393 |   vnode : VNode,
+385 |   vnode : VNode,
     |           ^^^^^
     |   scheduler : &Scheduler,
     |   captured_link_listener : @dom.Listener,
@@ -251,14 +251,14 @@ Found 70 references for symbol 'VNode':
     |   in_raw_text_element : Bool,
     | ) -> Unit {
 
-<WORKDIR>/rabbita\internal\vdom\ssr.mbt:226:42-226:47:
-    | }
+<WORKDIR>/rabbita\internal\vdom\ssr.mbt:227:18-227:23:
     | 
     | ///|
-226 | pub fn server_side_render(render : () -> VNode) -> String {
-    |                                          ^^^^^
-    |   let vnode = render()
-    |   let buf = StringBuilder()
+    | pub fn server_side_render(
+227 |   render : () -> VNode,
+    |                  ^^^^^
+    |   include_doctype~ : Bool = true,
+    | ) -> String {
 
 <WORKDIR>/rabbita\internal\vdom\ssr_wbtest.mbt:4:16-4:21:
   | ///|

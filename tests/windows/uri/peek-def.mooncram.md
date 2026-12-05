@@ -1,21 +1,21 @@
 # uri peek-def
 
 ```mooncram
-$ moonx '../../../scripts/run-moon-ide.mbtx' peek-def 'Uri' --loc 'uri.mbt:54:12'
+$ moonx '../../../scripts/run-moon-ide.mbtx' peek-def 'Uri' --loc 'uri.mbt:55:12'
 Definition found at file <WORKDIR>/uri.mbt
-   | /// - scheme: identifies the protocol (e.g., "http", "https", "ftp")
    | /// - authority: contains user info, host, and port
    | /// - path: hierarchical path to resource
    | /// - query: additional parameters
    | /// - fragment: reference to a secondary resource
-54 | pub struct Uri {
+   | #derive(ToJson)
+55 | pub struct Uri {
    |            ^^^
    |   scheme : String?
    |   authority : Authority?
    |   path : String
    |   query : String?
    |   fragment : String?
-   | } derive(ToJson)
+   | }
    | 
    | ///|
    | /// Keep `uri.to_json()` available in dot form for existing users of this
@@ -27,20 +27,20 @@ Definition found at file <WORKDIR>/uri.mbt
 ```
 
 ```mooncram
-$ moonx '../../../scripts/run-moon-ide.mbtx' peek-def 'scheme' --loc 'uri.mbt:55:3'
+$ moonx '../../../scripts/run-moon-ide.mbtx' peek-def 'scheme' --loc 'uri.mbt:56:3'
 Definition found at file <WORKDIR>/uri.mbt
-   | /// - authority: contains user info, host, and port
    | /// - path: hierarchical path to resource
    | /// - query: additional parameters
    | /// - fragment: reference to a secondary resource
+   | #derive(ToJson)
    | pub struct Uri {
-55 |   scheme : String?
+56 |   scheme : String?
    |   ^^^^^^
    |   authority : Authority?
    |   path : String
    |   query : String?
    |   fragment : String?
-   | } derive(ToJson)
+   | }
    | 
    | ///|
    | /// Keep `uri.to_json()` available in dot form for existing users of this
@@ -85,7 +85,7 @@ Definition found at file <WORKDIR>/uri.mbt
     | /// - `UriError::InvalidScheme` if the scheme is malformed
     | /// - `UriError::InvalidAuthority` if the authority is malformed
     | /// - Other `UriError` variants for various parsing failures
-140 | pub fn parse(uri_str : String) -> Uri raise UriError {
+143 | pub fn parse(uri_str : String) -> Uri raise UriError {
     |        ^^^^^
     |   if uri_str.length() == 0 {
     |     raise EmptyUri
@@ -131,19 +131,19 @@ Definition found at file <WORKDIR>/uri_test_new_features.mbt
 ```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' peek-def 'Uri' --loc 'uri_test_new_features.mbt:5:17'
 Definition found at file <WORKDIR>/uri.mbt
-   | /// - scheme: identifies the protocol (e.g., "http", "https", "ftp")
    | /// - authority: contains user info, host, and port
    | /// - path: hierarchical path to resource
    | /// - query: additional parameters
    | /// - fragment: reference to a secondary resource
-54 | pub struct Uri {
+   | #derive(ToJson)
+55 | pub struct Uri {
    |            ^^^
    |   scheme : String?
    |   authority : Authority?
    |   path : String
    |   query : String?
    |   fragment : String?
-   | } derive(ToJson)
+   | }
    | 
    | ///|
    | /// Keep `uri.to_json()` available in dot form for existing users of this
