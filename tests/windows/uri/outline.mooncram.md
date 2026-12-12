@@ -2,117 +2,120 @@
 
 ```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'uri.mbt'
-  54 |pub struct Uri {
+  54 |#derive(ToJson)
+  55 |pub struct Uri {
      |...
-  65 |pub extend Uri with ToJson::{to_json}
+  66 |pub extend Uri with ToJson::{to_json}
      |...
-  70 |pub struct Authority {
+  71 |#derive(ToJson)
+  72 |pub struct Authority {
      |...
-  78 |pub extend Authority with ToJson::{to_json}
+  80 |pub extend Authority with ToJson::{to_json}
      |...
-  82 |pub suberror UriError {
+  84 |#derive(ToJson)
+  85 |pub suberror UriError {
      |...
-  94 |pub extend UriError with ToJson::{to_json}
+  97 |pub extend UriError with ToJson::{to_json}
      |...
- 110 |pub fn empty() -> Uri {
+ 113 |pub fn empty() -> Uri {
      |...
- 140 |pub fn parse(uri_str : String) -> Uri raise UriError {
+ 143 |pub fn parse(uri_str : String) -> Uri raise UriError {
      |...
- 173 |fn parse_with_scheme(scheme : String, rest : String) -> Uri raise UriError {
+ 176 |fn parse_with_scheme(scheme : String, rest : String) -> Uri raise UriError {
      |...
- 244 |pub fn Uri::to_string(self : Uri) -> String {
+ 247 |pub fn Uri::to_string(self : Uri) -> String {
      |...
- 295 |pub impl Show for Uri with fn output(self, logger) {
+ 298 |pub impl Show for Uri with fn output(self, logger) {
      |...
- 302 |pub extend Uri with Show::{output}
+ 305 |pub extend Uri with Show::{output}
      |...
- 329 |pub fn Uri::scheme(self : Uri) -> String? {
+ 332 |pub fn Uri::scheme(self : Uri) -> String? {
      |...
- 362 |pub fn Uri::host(self : Uri) -> String? {
+ 365 |pub fn Uri::host(self : Uri) -> String? {
      |...
- 402 |pub fn Uri::port(self : Uri) -> Int32? {
+ 405 |pub fn Uri::port(self : Uri) -> Int32? {
      |...
- 447 |pub fn Uri::path(self : Uri) -> String {
+ 450 |pub fn Uri::path(self : Uri) -> String {
      |...
- 489 |pub fn Uri::query(self : Uri) -> String? {
+ 492 |pub fn Uri::query(self : Uri) -> String? {
      |...
- 526 |pub fn Uri::fragment(self : Uri) -> String? {
+ 529 |pub fn Uri::fragment(self : Uri) -> String? {
      |...
- 532 |fn is_valid_scheme(scheme : String) -> Bool {
+ 535 |fn is_valid_scheme(scheme : String) -> Bool {
      |...
- 560 |fn parse_authority(auth_str : String) -> Authority raise UriError {
+ 563 |fn parse_authority(auth_str : String) -> Authority raise UriError {
      |...
- 674 |fn is_alpha(c : Char) -> Bool {
+ 677 |fn is_alpha(c : Char) -> Bool {
      |...
- 680 |fn is_digit(c : Char) -> Bool {
+ 683 |fn is_digit(c : Char) -> Bool {
      |...
- 716 |pub fn Uri::with_scheme(self : Uri, new_scheme : String?) -> Uri {
+ 719 |pub fn Uri::with_scheme(self : Uri, new_scheme : String?) -> Uri {
      |...
- 753 |pub fn Uri::with_host(self : Uri, new_host : String?) -> Uri {
+ 756 |pub fn Uri::with_host(self : Uri, new_host : String?) -> Uri {
      |...
- 768 |pub fn Uri::with_port(self : Uri, new_port : Int32?) -> Uri {
+ 771 |pub fn Uri::with_port(self : Uri, new_port : Int32?) -> Uri {
      |...
- 791 |pub fn Uri::with_path(self : Uri, new_path : String) -> Uri {
+ 794 |pub fn Uri::with_path(self : Uri, new_path : String) -> Uri {
      |...
- 797 |pub fn Uri::with_query(self : Uri, new_query : String?) -> Uri {
+ 800 |pub fn Uri::with_query(self : Uri, new_query : String?) -> Uri {
      |...
- 803 |pub fn Uri::with_fragment(self : Uri, new_fragment : String?) -> Uri {
+ 806 |pub fn Uri::with_fragment(self : Uri, new_fragment : String?) -> Uri {
      |...
- 809 |pub fn Uri::is_absolute(self : Uri) -> Bool {
+ 812 |pub fn Uri::is_absolute(self : Uri) -> Bool {
      |...
- 818 |pub fn Uri::is_relative(self : Uri) -> Bool {
+ 821 |pub fn Uri::is_relative(self : Uri) -> Bool {
      |...
- 824 |fn default_port(scheme : String) -> Int32? {
+ 827 |fn default_port(scheme : String) -> Int32? {
      |...
- 844 |pub fn Uri::effective_port(self : Uri) -> Int32? {
+ 847 |pub fn Uri::effective_port(self : Uri) -> Int32? {
      |...
- 861 |pub fn Uri::normalize(self : Uri) -> Uri {
+ 864 |pub fn Uri::normalize(self : Uri) -> Uri {
      |...
- 890 |fn normalize_path(path : String) -> String {
+ 893 |fn normalize_path(path : String) -> String {
      |...
- 972 |pub fn resolve(base : Uri, relative : Uri) -> Uri raise UriError {
+ 975 |pub fn resolve(base : Uri, relative : Uri) -> Uri raise UriError {
      |...
-1034 |fn resolve_relative_path(base_path : String, relative_path : String) -> String {
+1037 |fn resolve_relative_path(base_path : String, relative_path : String) -> String {
      |...
-1056 |fn parse_query(query_string : String) -> Array[(String, String)] {
+1059 |fn parse_query(query_string : String) -> Array[(String, String)] {
      |...
-1087 |fn build_query(pairs : Array[(String, String)]) -> String {
+1090 |fn build_query(pairs : Array[(String, String)]) -> String {
      |...
-1104 |pub fn Uri::get_query_param(self : Uri, param_name : String) -> String? {
+1107 |pub fn Uri::get_query_param(self : Uri, param_name : String) -> String? {
      |...
-1122 |pub fn Uri::with_query_param(
-1123 |  self : Uri,
-1124 |  param_name : String,
-1125 |  param_value : String,
-1126 |) -> Uri {
+1125 |pub fn Uri::with_query_param(
+1126 |  self : Uri,
+1127 |  param_name : String,
+1128 |  param_value : String,
+1129 |) -> Uri {
      |...
-1162 |pub fn Uri::remove_query_param(self : Uri, param_name : String) -> Uri {
+1165 |pub fn Uri::remove_query_param(self : Uri, param_name : String) -> Uri {
      |...
-1226 |pub fn Uri::encode(input : String) -> String {
+1229 |pub fn Uri::encode(input : String) -> String {
      |...
-1286 |pub fn Uri::decode(input : String) -> String {
+1289 |pub fn Uri::decode(input : String) -> String {
      |...
-1341 |pub fn Uri::parse_query(query_string : String) -> Array[(String, String)] {
+1344 |pub fn Uri::parse_query(query_string : String) -> Array[(String, String)] {
      |...
-1387 |pub fn Uri::build_query(pairs : Array[(String, String)]) -> String {
+1390 |pub fn Uri::build_query(pairs : Array[(String, String)]) -> String {
      |...
-1419 |pub fn Uri::path_segments(self : Uri) -> Array[String] {
+1422 |pub fn Uri::path_segments(self : Uri) -> Array[String] {
      |...
-1454 |pub fn Uri::with_path_segments(self : Uri, segments : Array[String]) -> Uri {
+1457 |pub fn Uri::with_path_segments(self : Uri, segments : Array[String]) -> Uri {
      |...
-1487 |pub fn Uri::userinfo_components(self : Uri) -> (String, String?)? {
+1490 |pub fn Uri::userinfo_components(self : Uri) -> (String, String?)? {
      |...
-1532 |pub fn Uri::with_userinfo(
-1533 |  self : Uri,
-1534 |  username : String?,
-1535 |  password : String?,
-1536 |) -> Uri {
+1535 |pub fn Uri::with_userinfo(
+1536 |  self : Uri,
+1537 |  username : String?,
+1538 |  password : String?,
+1539 |) -> Uri {
      |...
-1564 |fn is_unreserved(c : Char) -> Bool {
+1567 |fn is_unreserved(c : Char) -> Bool {
      |...
-1570 |fn hex_to_int(hex_str : String) -> Int32? {
+1573 |fn hex_to_int(hex_str : String) -> Int32? {
      |...
-1597 |fn int_to_hex(value : Int32) -> String {
+1600 |fn int_to_hex(value : Int32) -> String {
      |...
 "" (escaped)
 ```
