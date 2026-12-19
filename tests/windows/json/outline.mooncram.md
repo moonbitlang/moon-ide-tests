@@ -1,6 +1,6 @@
 # json outline
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\lib\decode.mbt'
  2 |pub type JsonArray = Array[Json]
    |...
@@ -8,153 +8,162 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\lib\decode.mbt'
    |...
  8 |pub trait Decode {
    |...
-21 |impl Decode for Unit with array_start(_self, _old_acc) -> JsonArray {
+21 |impl Decode for Unit with fn array_start(_self, _old_acc) -> JsonArray {
    |...
-26 |impl Decode for Unit with array_push(_self, elem, acc) {
+26 |impl Decode for Unit with fn array_push(_self, elem, acc) {
    |...
-31 |impl Decode for Unit with array_finish(_self, acc, old_acc) {
+31 |impl Decode for Unit with fn array_finish(_self, acc, old_acc) {
    |...
-36 |impl Decode for Unit with object_start(_self, _old_acc) -> JsonObject {
+36 |impl Decode for Unit with fn object_start(_self, _old_acc) -> JsonObject {
    |...
-41 |impl Decode for Unit with object_push(_self, key, value, acc) {
+41 |impl Decode for Unit with fn object_push(_self, key, value, acc) {
    |...
-49 |impl Decode for Unit with object_finish(_self, acc, old_acc) {
+49 |impl Decode for Unit with fn object_finish(_self, acc, old_acc) {
    |...
-54 |impl Decode for Unit with double(_self, view) -> Double raise {
+54 |impl Decode for Unit with fn double(_self, view) -> Double raise {
    |...
-59 |impl Decode for Unit with integer(_self, view) -> Int raise {
+59 |impl Decode for Unit with fn integer(_self, view) -> Int32 raise {
    |...
-64 |impl Decode for Unit with string(_self, s) {
+64 |impl Decode for Unit with fn string(_self, s) {
    |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\lib\json.mbt'
   2 |priv struct Context {
     |...
- 13 |enum Frame {
+ 13 |#derive(Debug)
+ 14 |enum Frame {
     |...
- 20 |pub fn decode(input : String, decode? : &Decode) -> Json raise {
+ 21 |pub fn decode(input : String, decode? : &Decode) -> Json raise {
     |...
- 48 |pub fn decode_start(input : String, decode? : &Decode) -> Value raise {
+ 47 |pub fn decode_start(input : String, decode? : &Decode) -> Value raise {
     |...
- 66 |pub fn decode_continue(cont : String, state : ContinueValue) -> Value raise {
+ 65 |pub fn decode_continue(cont : String, state : ContinueValue) -> Value raise {
     |...
- 87 |fn value(ctx : Context) -> Value raise {
+ 86 |fn value(ctx : Context) -> Value raise {
     |...
-108 |fn number_zero(ctx : Context, len : Int) -> Value raise {
+107 |fn number_zero(ctx : Context, len : Int32) -> Value raise {
     |...
-130 |fn number(ctx : Context, len : Int) -> Value raise {
+129 |fn number(ctx : Context, len : Int32) -> Value raise {
     |...
-153 |fn number_frac(ctx : Context, len : Int) -> Value raise {
+152 |fn number_frac(ctx : Context, len : Int32) -> Value raise {
     |...
-161 |fn number_frac_cont(ctx : Context, len : Int) -> Value raise {
+160 |fn number_frac_cont(ctx : Context, len : Int32) -> Value raise {
     |...
-174 |fn float_decode(
-175 |  ctx : Context,
-176 |  len : Int,
-177 |  token : ArrayView[Char],
-178 |) -> Value raise {
+173 |fn float_decode(
+174 |  ctx : Context,
+175 |  len : Int32,
+176 |  token : ArrayView[Char],
+177 |) -> Value raise {
     |...
-197 |fn number_exp(ctx : Context, len : Int) -> Value raise {
+196 |fn number_exp(ctx : Context, len : Int32) -> Value raise {
     |...
-206 |fn number_exp_sign(ctx : Context, len : Int) -> Value raise {
+205 |fn number_exp_sign(ctx : Context, len : Int32) -> Value raise {
     |...
-214 |fn number_exp_cont(ctx : Context, len : Int) -> Value raise {
+213 |fn number_exp_cont(ctx : Context, len : Int32) -> Value raise {
     |...
-226 |fn number_minus(ctx : Context) -> Value raise {
+225 |fn number_minus(ctx : Context) -> Value raise {
     |...
-235 |fn integer_decode(ctx : Context, token : ArrayView[Char]) -> Int raise {
+234 |fn integer_decode(ctx : Context, token : ArrayView[Char]) -> Int32 raise {
     |...
-248 |fn true_(ctx : Context) -> Value raise {
+247 |fn true_(ctx : Context) -> Value raise {
     |...
-257 |fn false_(ctx : Context) -> Value raise {
+256 |fn false_(ctx : Context) -> Value raise {
     |...
-266 |fn null(ctx : Context) -> Value raise {
+265 |fn null(ctx : Context) -> Value raise {
     |...
-279 |fn string(ctx : Context, len : Int) -> Value raise {
+278 |fn string(ctx : Context, len : Int32) -> Value raise {
     |...
-285 |fn string_scan(
-286 |  ctx : Context,
-287 |  len : Int,
-288 |  builder : StringBuilder,
-289 |) -> Value raise {
+284 |fn string_scan(
+285 |  ctx : Context,
+286 |  len : Int32,
+287 |  builder : StringBuilder,
+288 |) -> Value raise {
     |...
-310 |fn string_escape(
-311 |  ctx : Context,
-312 |  len : Int,
-313 |  builder : StringBuilder,
-314 |) -> Value raise {
+309 |fn string_escape(
+310 |  ctx : Context,
+311 |  len : Int32,
+312 |  builder : StringBuilder,
+313 |) -> Value raise {
     |...
-361 |fn string_unicode(
-362 |  ctx : Context,
-363 |  len : Int,
-364 |  code_unit : Int,
-365 |  rest : ArrayView[Char],
-366 |  builder : StringBuilder,
-367 |) -> Value raise {
+360 |fn string_unicode(
+361 |  ctx : Context,
+362 |  len : Int32,
+363 |  code_unit : Int32,
+364 |  rest : ArrayView[Char],
+365 |  builder : StringBuilder,
+366 |) -> Value raise {
     |...
-407 |fn unicode_escape_value(
-408 |  ctx : Context,
-409 |  len : Int,
-410 |  a : Char,
-411 |  b : Char,
-412 |  c : Char,
-413 |  d : Char,
-414 |) -> Int raise {
+406 |fn unicode_escape_value(
+407 |  ctx : Context,
+408 |  len : Int32,
+409 |  a : Char,
+410 |  b : Char,
+411 |  c : Char,
+412 |  d : Char,
+413 |) -> Int32 raise {
     |...
-423 |fn hex_value(ctx : Context, index : Int, c : Char) -> Int raise {
+422 |fn hex_value(ctx : Context, index : Int32, c : Char) -> Int32 raise {
     |...
-433 |fn write_codepoint(
-434 |  ctx : Context,
-435 |  index : Int,
-436 |  codepoint : Int,
-437 |  builder : StringBuilder,
-438 |) -> Unit raise {
+432 |fn write_codepoint(
+433 |  ctx : Context,
+434 |  index : Int32,
+435 |  codepoint : Int32,
+436 |  builder : StringBuilder,
+437 |) -> Unit raise {
     |...
-450 |fn array_start(ctx : Context, len : Int) -> Value raise {
+449 |fn array_start(ctx : Context, len : Int32) -> Value raise {
     |...
-475 |fn array_push(ctx : Context, value0 : Json) -> Value raise {
+474 |fn array_push(ctx : Context, value0 : Json) -> Value raise {
     |...
-502 |fn object_start(ctx : Context, len : Int) -> Value raise {
+501 |fn object_start(ctx : Context, len : Int32) -> Value raise {
     |...
-534 |fn object_value(ctx : Context, key : String) -> Value raise {
+533 |fn object_value(ctx : Context, key : String) -> Value raise {
     |...
-548 |fn object_push(ctx : Context, value0 : Json, key : String) -> Value raise {
+547 |fn object_push(ctx : Context, value0 : Json, key : String) -> Value raise {
     |...
-571 |fn object_key(ctx : Context) -> Value raise {
+570 |fn object_key(ctx : Context) -> Value raise {
     |...
-584 |fn continue_(ctx : Context, value : Json) -> Value raise {
+583 |fn continue_(ctx : Context, value : Json) -> Value raise {
     |...
-600 |fn terminate(ctx : Context, value : Json) -> Value raise {
+599 |fn terminate(ctx : Context, value : Json) -> Value raise {
     |...
-614 |fn unexpected(
-615 |  ctx : Context,
-616 |  pos : Int,
-617 |  len : Int,
-618 |  func_data : Checkpoint,
-619 |) -> Value raise {
+613 |fn unexpected(
+614 |  ctx : Context,
+615 |  pos : Int32,
+616 |  len : Int32,
+617 |  func_data : Checkpoint,
+618 |) -> Value raise {
     |...
-639 |fn invalid_byte(arr : Array[Char], skip : Int) -> ParseError {
+638 |fn invalid_byte(arr : Array[Char], skip : Int32) -> ParseError {
+    |...
+644 |pub extend Frame with @debug.Debug::{to_repr}
     |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\lib\value.mbt'
  2 |pub enum Value {
    |...
  8 |pub struct ContinueValue {
    |...
-18 |pub struct FinishValue {
+18 |#derive(Debug)
+19 |pub struct FinishValue {
    |...
-26 |enum Checkpoint {
+27 |#derive(Debug)
+28 |enum Checkpoint {
+   |...
+40 |pub extend FinishValue with @debug.Debug::{to_repr}
+   |...
+43 |pub extend Checkpoint with @debug.Debug::{to_repr}
    |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\incr.mbt'
   2 |fn incr_fail(message : String) -> Unit raise {
     |...
@@ -188,9 +197,9 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\incr.mbt'
 145 |test "incr nested stack resumes across chunks" {
     |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_testsuite_helpers_test.mbt'
  2 |fn json_testsuite_fail(message : String) -> Unit raise {
    |...
@@ -201,9 +210,9 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_testsuite_h
 32 |fn expect_accept_or_reject(name : String, input : String) -> Unit raise {
    |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_testsuite_n_test.mbt'
    7 |test "json_testsuite n_array_1_true_without_comma" {
      |...
@@ -554,9 +563,9 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_testsuite_n
 1045 |test "json_testsuite n_structure_whitespace_formfeed" {
      |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_testsuite_y_test.mbt'
   7 |test "json_testsuite y_array_arraysWithSpaces" {
     |...
@@ -749,9 +758,9 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_testsuite_y
 573 |test "json_testsuite y_structure_whitespace_array" {
     |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_value_semantics_test.mbt'
  2 |test "json value semantics basics" {
    |...
@@ -766,16 +775,16 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\json_value_seman
 43 |test "json value semantics invalid string escapes are parser errors" {
    |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\tests\top.mbt'
 2 |using @json {decode_start, decode_continue, type Value}
   |...
 "" (escaped)
-````
+```
 
-````mooncram
+```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\top.mbt'
  2 |pub using @lib {
  3 |  trait Decode,
@@ -790,4 +799,4 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src\top.mbt'
 12 |}
    |...
 "" (escaped)
-````
+```
