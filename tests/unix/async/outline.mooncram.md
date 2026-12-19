@@ -139,48 +139,17 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src/internal/event_loop/io
 
 ```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src/internal/event_loop/stdio.mbt'
- 16 |#cfg(target="native")
- 17 |#borrow(buf)
- 18 |extern "C" fn fstatx_sync(
- 19 |  fd : @fd_util.Fd,
- 20 |  request : UInt32,
- 21 |  buf : FixedArray[Byte],
- 22 |  buf_len : Int32,
- 23 |) -> Int32 = "moonbitlang_async_fstatx_sync"
-    |...
- 26 |#cfg(target="native")
- 27 |fn kind_of_fd_sync(
- 28 |  fd : @fd_util.Fd,
- 29 |  context~ : String,
- 30 |) -> @fd_util.FileKind raise {
-    |...
- 43 |#cfg(target="wasm")
- 44 |#unsafe_skip_stub_check
- 45 |fn kind_of_fd_sync_ffi(fd : @fd_util.Fd) -> Int32 = "moonbitlang/async" "fd_util/kind_of_fd"
-    |...
- 48 |#cfg(target="wasm")
- 49 |fn kind_of_fd_sync(
- 50 |  fd : @fd_util.Fd,
- 51 |  context~ : String,
- 52 |) -> @fd_util.FileKind raise {
-    |...
- 61 |#cfg(target="native")
- 62 |extern "C" fn get_stdio_handle(id : Int32) -> @fd_util.Fd = "moonbitlang_async_get_stdio_handle"
-    |...
- 65 |#cfg(target="wasm")
- 66 |#unsafe_skip_stub_check
- 67 |fn get_stdio_handle(id : Int32) -> @fd_util.Fd = "moonbitlang/async" "stdio/get_stdio_handle"
-    |...
- 70 |let stdio_handles : Map[@fd_util.Fd, IoHandle] = Map([])
-    |...
- 73 |fn setup_stdio(id : Int32, context~ : String) -> IoHandle raise {
-    |...
-120 |pub let stdin : Result[IoHandle, Error] = try
-    |...
-129 |pub let stdout : Result[IoHandle, Error] = try
-    |...
-138 |pub let stderr : Result[IoHandle, Error] = try
-    |...
+16 |#warnings("-alert_internal-result_error_return")
+17 |fn from_core_stdio(
+18 |  x : @runtime_internal.StdioChannel,
+19 |) -> Result[IoHandle, Error] = "%identity"
+   |...
+22 |#warnings("-alert_internal")
+   |...
+28 |#warnings("-alert_internal")
+   |...
+34 |#warnings("-alert_internal")
+   |...
 "" (escaped)
 ```
 
@@ -198,91 +167,92 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src/js_async/unimplemented
  33 |suberror JsError {
     |...
  38 |#internal(unimplemented, "unimplemented in native backend")
- 39 |#coverage.skip
- 40 |pub impl Show for JsError with fn output(self, _logger) {
     |...
- 47 |pub extend JsError with Show::{to_string}
+ 42 |#coverage.skip
+ 43 |pub impl Show for JsError with fn output(self, _logger) {
     |...
- 51 |#external
- 52 |#internal(unimplemented, "unimplemented in native backend")
- 53 |#coverage.skip
- 54 |pub type AbortController
+ 50 |pub extend JsError with Show::{to_string}
     |...
- 58 |#external
- 59 |#internal(unimplemented, "unimplemented in native backend")
- 60 |#coverage.skip
- 61 |pub type AbortSignal
+ 54 |#external
+ 55 |#internal(unimplemented, "unimplemented in native backend")
+ 56 |#coverage.skip
+ 57 |pub type AbortController
     |...
- 65 |#internal(unimplemented, "unimplemented in native backend")
- 66 |#coverage.skip
- 67 |pub fn AbortController::new() -> AbortController {
+ 61 |#external
+ 62 |#internal(unimplemented, "unimplemented in native backend")
+ 63 |#coverage.skip
+ 64 |pub type AbortSignal
     |...
- 74 |#internal(unimplemented, "unimplemented in native backend")
- 75 |#coverage.skip
- 76 |pub fn AbortController::signal(self : Self) -> AbortSignal {
+ 68 |#internal(unimplemented, "unimplemented in native backend")
+ 69 |#coverage.skip
+ 70 |pub fn AbortController::new() -> AbortController {
     |...
- 84 |#internal(unimplemented, "unimplemented in native backend")
- 85 |#coverage.skip
- 86 |pub fn AbortController::abort(self : Self) -> Unit {
+ 77 |#internal(unimplemented, "unimplemented in native backend")
+ 78 |#coverage.skip
+ 79 |pub fn AbortController::signal(self : Self) -> AbortSignal {
     |...
-101 |#internal(unimplemented, "unimplemented in native backend")
-102 |#warnings("-unused_async")
-103 |#coverage.skip
-104 |pub async fn[X] Promise::wait(
-105 |  promise : Promise[X],
-106 |  abort_controller? : AbortController,
-107 |) -> X {
+ 87 |#internal(unimplemented, "unimplemented in native backend")
+ 88 |#coverage.skip
+ 89 |pub fn AbortController::abort(self : Self) -> Unit {
     |...
-125 |#internal(unimplemented, "unimplemented in native backend")
-126 |#warnings("-unused_async")
-127 |#coverage.skip
-128 |pub async fn[X] run_promise(f : (AbortSignal) -> Promise[X]) -> X {
+104 |#internal(unimplemented, "unimplemented in native backend")
+105 |#warnings("-unused_async")
+106 |#coverage.skip
+107 |pub async fn[X] Promise::wait(
+108 |  promise : Promise[X],
+109 |  abort_controller? : AbortController,
+110 |) -> X {
     |...
-150 |#internal(unimplemented, "unimplemented in native backend")
-151 |#warnings("-unused_async")
-152 |#coverage.skip
-153 |pub fn[X] Promise::from_async(
-154 |  f : async () -> X,
-155 |  abort_signal? : AbortSignal,
-156 |) -> Promise[X] {
+128 |#internal(unimplemented, "unimplemented in native backend")
+129 |#warnings("-unused_async")
+130 |#coverage.skip
+131 |pub async fn[X] run_promise(f : (AbortSignal) -> Promise[X]) -> X {
     |...
-169 |#internal(unimplemented, "unimplemented in native backend")
-170 |type JsReadableStream
+153 |#internal(unimplemented, "unimplemented in native backend")
+154 |#warnings("-unused_async")
+155 |#coverage.skip
+156 |pub fn[X] Promise::from_async(
+157 |  f : async () -> X,
+158 |  abort_signal? : AbortSignal,
+159 |) -> Promise[X] {
     |...
-179 |#internal(unimplemented, "unimplemented in native backend")
-180 |type ReadableStream
+172 |#internal(unimplemented, "unimplemented in native backend")
+173 |type JsReadableStream
     |...
-187 |#internal(unimplemented, "unimplemented in native backend")
-188 |#coverage.skip
-189 |pub fn ReadableStream::from_js(stream : JsReadableStream) -> ReadableStream {
+182 |#internal(unimplemented, "unimplemented in native backend")
+183 |type ReadableStream
     |...
-196 |#internal(unimplemented, "unimplemented in native backend")
-197 |#coverage.skip
-198 |pub fn ReadableStream::close(self : ReadableStream) -> Unit {
+190 |#internal(unimplemented, "unimplemented in native backend")
+191 |#coverage.skip
+192 |pub fn ReadableStream::from_js(stream : JsReadableStream) -> ReadableStream {
     |...
-204 |#coverage.skip
-205 |pub impl @io.Reader for ReadableStream with fn _get_internal_buffer(_) {
+199 |#internal(unimplemented, "unimplemented in native backend")
+200 |#coverage.skip
+201 |pub fn ReadableStream::close(self : ReadableStream) -> Unit {
     |...
-210 |#coverage.skip
-211 |pub impl @io.Reader for ReadableStream with fn _direct_read(
-212 |  _,
-213 |  _,
-214 |  offset~,
-215 |  max_len~,
-216 |) {
+207 |#coverage.skip
+208 |pub impl @io.Reader for ReadableStream with fn _get_internal_buffer(_) {
     |...
-223 |pub extend ReadableStream with @io.Reader::{
-224 |  read,
-225 |  read_some,
-226 |  drop,
-227 |  read_all,
-228 |  read_until,
-229 |  read_exactly,
-230 |}
+213 |#coverage.skip
+214 |pub impl @io.Reader for ReadableStream with fn _direct_read(
+215 |  _,
+216 |  _,
+217 |  offset~,
+218 |  max_len~,
+219 |) {
     |...
-242 |#internal(unimplemented, "unimplemented in native backend")
-243 |#coverage.skip
-244 |pub fn JsReadableStream::new_pipe() -> (JsReadableStream, @io.PipeWrite) {
+226 |pub extend ReadableStream with @io.Reader::{
+227 |  read,
+228 |  read_some,
+229 |  drop,
+230 |  read_all,
+231 |  read_until,
+232 |  read_exactly,
+233 |}
+    |...
+245 |#internal(unimplemented, "unimplemented in native backend")
+246 |#coverage.skip
+247 |pub fn JsReadableStream::new_pipe() -> (JsReadableStream, @io.PipeWrite) {
     |...
 "" (escaped)
 ```
@@ -426,6 +396,8 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src/process/redirect.mbt'
 ```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'src/socket/reuse_port_test.mbt'
 16 |async test "reuse port lb" {
+   |...
+68 |async test "udp reuse port lb" {
    |...
 "" (escaped)
 ```
