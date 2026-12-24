@@ -18,9 +18,9 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' rename 'VDom' 'VDomRenamed' --loc '
    mut paint_scheduled : Bool
 -  mut document : @vdom.VDom?
 +  mut document : @vdom.VDomRenamed?
-   mut url_request : @cmd.Injector[String]
-   mut url_changed : @cmd.Injector[String]
- }
+   /// The view the document was last diffed against. The graph returns this
+   /// same value until a store it reads changes; `None` until the first
+   /// diff.
 @@
    Scheduler::queue_command(host, cmd)
    let root = ambient_host.protect(host, () => output.read())
@@ -28,8 +28,8 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' rename 'VDom' 'VDomRenamed' --loc '
 -    @vdom.VDom::initialize(root, host, target_element_id?=element_id),
 +    @vdom.VDomRenamed::initialize(root, host, target_element_id?=element_id),
    )
+   host.rendered = Some(root)
    host.drain_scheduled = false
-   host
 *** Update File: <WORKDIR>/rabbita/internal/runtime/host_hydration.mbt
 @@
      }

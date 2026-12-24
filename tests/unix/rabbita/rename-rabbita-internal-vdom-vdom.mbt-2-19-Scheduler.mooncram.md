@@ -26,7 +26,7 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' rename 'Scheduler' 'SchedulerRename
 +  let slots : Map[String, Ref[(@dom.Event, &SchedulerRenamed) -> Unit]] = Map([])
    for event, handler in handlers {
      let slot = Ref(handler)
-     element.add_event_listener(event, event => (slot.val)(event, scheduler))
+     element.add_event_listener(event, event => {
 @@
  fn insert_children(
    node : @dom.Node,
@@ -70,8 +70,8 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' rename 'Scheduler' 'SchedulerRename
 -fn new_captured_link_listener(scheduler : &Scheduler) -> @dom.Listener {
 +fn new_captured_link_listener(scheduler : &SchedulerRenamed) -> @dom.Listener {
    event => {
+     dom_events.val += 1
      if event.to_mouse_event() is Some(mouse_event) &&
-       !(mouse_event.get_meta_key() || mouse_event.get_ctrl_key()) {
 @@
  #cfg(target="js")
  pub fn VDom::initialize(

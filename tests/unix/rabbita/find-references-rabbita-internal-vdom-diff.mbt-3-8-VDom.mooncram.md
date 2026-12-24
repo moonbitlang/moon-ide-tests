@@ -16,104 +16,104 @@ Found 13 references for symbol 'VDom':
    |   mut paint_scheduled : Bool
 17 |   mut document : @vdom.VDom?
    |                        ^^^^
-   |   mut url_request : @cmd.Injector[String]
-   |   mut url_changed : @cmd.Injector[String]
+   |   /// The view the document was last diffed against. The graph returns this
+   |   /// same value until a store it reads changes; `None` until the first
 
-<WORKDIR>/rabbita/internal/runtime/host_browser.mbt:48:11-48:15:
+<WORKDIR>/rabbita/internal/runtime/host_browser.mbt:56:11-56:15:
    |   Scheduler::queue_command(host, cmd)
    |   let root = ambient_host.protect(host, () => output.read())
    |   host.document = Some(
-48 |     @vdom.VDom::initialize(root, host, target_element_id?=element_id),
+56 |     @vdom.VDom::initialize(root, host, target_element_id?=element_id),
    |           ^^^^
    |   )
-   |   host.drain_scheduled = false
+   |   host.rendered = Some(root)
 
-<WORKDIR>/rabbita/internal/runtime/host_hydration.mbt:58:20-58:24:
+<WORKDIR>/rabbita/internal/runtime/host_hydration.mbt:60:20-60:24:
    |     }
    |   }
    | 
-58 |   let vdom = @vdom.VDom::initialize_with_hydration(vnode, host)
+60 |   let vdom = @vdom.VDom::initialize_with_hydration(vnode, host)
    |                    ^^^^
    |   host.browser.document = Some(vdom)
    |   host.browser.drain_scheduled = false
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:286:4-286:8:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:292:4-292:8:
     | 
     | ///|
     | #cfg(target="js")
-286 | fn VDom::to_vnode(self : Self) -> VNode {
+292 | fn VDom::to_vnode(self : Self) -> VNode {
     |    ^^^^
     |   self.inode.to_vnode()
     | }
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:297:8-297:12:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:303:8-303:12:
     | }
     | 
     | ///|
-297 | pub fn VDom::to_string(self : Self) -> String {
+303 | pub fn VDom::to_string(self : Self) -> String {
     |        ^^^^
     |   server_side_render(() => self.to_vnode())
     | }
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:315:8-315:12:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:321:8-321:12:
     | 
     | ///|
     | #cfg(target="js")
-315 | pub fn VDom::update(self : Self, root : VNode, scheduler : &Scheduler) -> Unit {
+321 | pub fn VDom::update(self : Self, root : VNode, scheduler : &Scheduler) -> Unit {
     |        ^^^^
     |   self.inode = diff_document(
     |     self.inode,
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:333:8-333:12:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:339:8-339:12:
     | 
     | ///|
     | #cfg(target="js")
-333 | pub fn VDom::initialize_with_hydration(
+339 | pub fn VDom::initialize_with_hydration(
     |        ^^^^
     |   vnode : VNode,
     |   scheduler : &Scheduler,
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:336:6-336:10:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:342:6-342:10:
     | pub fn VDom::initialize_with_hydration(
     |   vnode : VNode,
     |   scheduler : &Scheduler,
-336 | ) -> VDom {
+342 | ) -> VDom {
     |      ^^^^
     |   let captured_link_listener = new_captured_link_listener(scheduler)
     |   let inode = hydrate_root(vnode, scheduler, captured_link_listener)
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:363:8-363:12:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:370:8-370:12:
     | 
     | ///|
     | #cfg(target="js")
-363 | pub fn VDom::initialize(
+370 | pub fn VDom::initialize(
     |        ^^^^
     |   vnode : VNode,
     |   scheduler : &Scheduler,
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:367:6-367:10:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:374:6-374:10:
     |   vnode : VNode,
     |   scheduler : &Scheduler,
     |   target_element_id? : String,
-367 | ) -> VDom {
+374 | ) -> VDom {
     |      ^^^^
     |   let captured_link_listener = new_captured_link_listener(scheduler)
     |   match (target_element_id, vnode) {
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:380:7-380:11:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:387:7-387:11:
     |         container.as_node(),
     |         null(),
     |       )
-380 |       VDom::{ target_element: Some(container), inode, captured_link_listener, }
+387 |       VDom::{ target_element: Some(container), inode, captured_link_listener, }
     |       ^^^^
     |     }
     |     (
 
-<WORKDIR>/rabbita/internal/vdom/diff.mbt:434:7-434:11:
+<WORKDIR>/rabbita/internal/vdom/diff.mbt:441:7-441:11:
     |         html,
     |         namespace_uri=None,
     |       )
-434 |       VDom::{ target_element: None, inode, captured_link_listener, }
+441 |       VDom::{ target_element: None, inode, captured_link_listener, }
     |       ^^^^
     |     }
     |     // VDom root invariant: the root must be either a `(Some(id), _)` or a 
