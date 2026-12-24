@@ -5,9 +5,9 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' rename 'Uri' 'UriRenamed' --loc 'ur
 *** Begin Patch
 *** Update File: <WORKDIR>/uri.mbt
 @@
- /// - path: hierarchical path to resource
  /// - query: additional parameters
  /// - fragment: reference to a secondary resource
+ #derive(ToJson)
 -pub struct Uri {
 +pub struct UriRenamed {
    scheme : String?
