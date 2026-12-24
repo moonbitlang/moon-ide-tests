@@ -75,146 +75,146 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'rabbita\internal\vdom\diff
  32 |#cfg(target="js")
  33 |fn INode::start(self : Self) -> @dom.Node {
     |...
- 42 |#cfg(target="js")
- 43 |fn INode::end(self : Self) -> @dom.Node {
+ 43 |#cfg(target="js")
+ 44 |fn INode::end(self : Self) -> @dom.Node {
     |...
- 52 |#cfg(target="js")
- 53 |fn INode::needs_relocation(
- 54 |  self : Self,
- 55 |  anchor : @js.Nullable[@dom.Node],
- 56 |) -> Bool {
+ 54 |#cfg(target="js")
+ 55 |fn INode::needs_relocation(
+ 56 |  self : Self,
+ 57 |  anchor : @js.Nullable[@dom.Node],
+ 58 |) -> Bool {
     |...
- 65 |#cfg(target="js")
- 66 |fn INode::remove(self : Self, parent : @dom.Node) -> Unit {
+ 67 |#cfg(target="js")
+ 68 |fn INode::remove(self : Self, parent : @dom.Node) -> Unit {
     |...
- 85 |#cfg(target="js")
- 86 |fn INode::relocate(
- 87 |  self : Self,
- 88 |  parent : @dom.Node,
- 89 |  before : @js.Nullable[@dom.Node],
- 90 |) -> Unit {
+ 87 |#cfg(target="js")
+ 88 |fn INode::relocate(
+ 89 |  self : Self,
+ 90 |  parent : @dom.Node,
+ 91 |  before : @js.Nullable[@dom.Node],
+ 92 |) -> Unit {
     |...
-118 |#cfg(target="js")
-119 |fn insert_props(
-120 |  element : @dom.Element,
-121 |  tag : String,
-122 |  props : Props,
-123 |  scheduler : &Scheduler,
-124 |  captured_link_listener : @dom.Listener,
-125 |) -> IProps {
+121 |#cfg(target="js")
+122 |fn insert_props(
+123 |  element : @dom.Element,
+124 |  tag : String,
+125 |  props : Props,
+126 |  scheduler : &Scheduler,
+127 |  captured_link_listener : @dom.Listener,
+128 |) -> IProps {
     |...
-156 |#cfg(target="js")
-157 |fn reapply_child_sensitive_properties(
-158 |  element : @dom.Element,
-159 |  tag : String,
-160 |  props : Props,
-161 |) -> Unit {
+162 |#cfg(target="js")
+163 |fn reapply_child_sensitive_properties(
+164 |  element : @dom.Element,
+165 |  tag : String,
+166 |  props : Props,
+167 |) -> Unit {
     |...
-171 |#cfg(target="js")
-172 |fn insert_children(
-173 |  node : @dom.Node,
-174 |  children : Children[VNode],
-175 |  scheduler : &Scheduler,
-176 |  captured_link_listener : @dom.Listener,
-177 |) -> Children[INode] {
+177 |#cfg(target="js")
+178 |fn insert_children(
+179 |  node : @dom.Node,
+180 |  children : Children[VNode],
+181 |  scheduler : &Scheduler,
+182 |  captured_link_listener : @dom.Listener,
+183 |) -> Children[INode] {
     |...
-205 |#cfg(target="js")
-206 |fn VNode::insert(
-207 |  self : Self,
-208 |  scheduler : &Scheduler,
-209 |  captured_link_listener : @dom.Listener,
-210 |  parent : @dom.Node,
-211 |  before : @js.Nullable[@dom.Node],
-212 |) -> INode {
+211 |#cfg(target="js")
+212 |fn VNode::insert(
+213 |  self : Self,
+214 |  scheduler : &Scheduler,
+215 |  captured_link_listener : @dom.Listener,
+216 |  parent : @dom.Node,
+217 |  before : @js.Nullable[@dom.Node],
+218 |) -> INode {
     |...
-268 |#cfg(target="js")
-269 |fn INode::to_vnode(self : Self) -> VNode {
+274 |#cfg(target="js")
+275 |fn INode::to_vnode(self : Self) -> VNode {
     |...
-285 |#cfg(target="js")
-286 |fn VDom::to_vnode(self : Self) -> VNode {
-    |...
-291 |#cfg(not(target="js"))
+291 |#cfg(target="js")
 292 |fn VDom::to_vnode(self : Self) -> VNode {
     |...
-297 |pub fn VDom::to_string(self : Self) -> String {
+297 |#cfg(not(target="js"))
+298 |fn VDom::to_vnode(self : Self) -> VNode {
     |...
-302 |#cfg(target="js")
-303 |fn[A] nullable(value : A) -> @js.Nullable[A] {
+303 |pub fn VDom::to_string(self : Self) -> String {
     |...
 308 |#cfg(target="js")
-309 |fn[A] null() -> @js.Nullable[A] {
+309 |fn[A] nullable(value : A) -> @js.Nullable[A] {
     |...
 314 |#cfg(target="js")
-315 |pub fn VDom::update(self : Self, root : VNode, scheduler : &Scheduler) -> Unit {
+315 |fn[A] null() -> @js.Nullable[A] {
     |...
-326 |#cfg(not(target="js"))
-327 |pub fn VDom::update(self : Self, vnode : VNode, _ : &Scheduler) -> Unit {
+320 |#cfg(target="js")
+321 |pub fn VDom::update(self : Self, root : VNode, scheduler : &Scheduler) -> Unit {
     |...
-332 |#cfg(target="js")
-333 |pub fn VDom::initialize_with_hydration(
-334 |  vnode : VNode,
-335 |  scheduler : &Scheduler,
-336 |) -> VDom {
+332 |#cfg(not(target="js"))
+333 |pub fn VDom::update(self : Self, vnode : VNode, _ : &Scheduler) -> Unit {
     |...
-343 |#cfg(target="js")
-344 |fn new_captured_link_listener(scheduler : &Scheduler) -> @dom.Listener {
+338 |#cfg(target="js")
+339 |pub fn VDom::initialize_with_hydration(
+340 |  vnode : VNode,
+341 |  scheduler : &Scheduler,
+342 |) -> VDom {
     |...
-362 |#cfg(target="js")
-363 |pub fn VDom::initialize(
-364 |  vnode : VNode,
-365 |  scheduler : &Scheduler,
-366 |  target_element_id? : String,
-367 |) -> VDom {
+349 |#cfg(target="js")
+350 |fn new_captured_link_listener(scheduler : &Scheduler) -> @dom.Listener {
     |...
-443 |#cfg(not(target="js"))
-444 |pub fn VDom::initialize(
-445 |  vnode : VNode,
-446 |  _ : &Scheduler,
-447 |  target_element_id? : String,
-448 |) -> VDom {
+369 |#cfg(target="js")
+370 |pub fn VDom::initialize(
+371 |  vnode : VNode,
+372 |  scheduler : &Scheduler,
+373 |  target_element_id? : String,
+374 |) -> VDom {
     |...
-454 |#cfg(target="js")
-455 |fn diff_document(
-456 |  old : INode,
-457 |  new : VNode,
-458 |  scheduler : &Scheduler,
-459 |  container? : @dom.Element,
-460 |  captured_link_listener~ : @dom.Listener,
-461 |) -> INode {
+450 |#cfg(not(target="js"))
+451 |pub fn VDom::initialize(
+452 |  vnode : VNode,
+453 |  _ : &Scheduler,
+454 |  target_element_id? : String,
+455 |) -> VDom {
     |...
-535 |#cfg(target="js")
-536 |fn diff_node(
-537 |  old : INode,
-538 |  new : VNode,
-539 |  scheduler : &Scheduler,
-540 |  captured_link_listener : @dom.Listener,
-541 |  parent : @dom.Node,
-542 |  anchor : @js.Nullable[@dom.Node],
-543 |) -> INode {
+461 |#cfg(target="js")
+462 |fn diff_document(
+463 |  old : INode,
+464 |  new : VNode,
+465 |  scheduler : &Scheduler,
+466 |  container? : @dom.Element,
+467 |  captured_link_listener~ : @dom.Listener,
+468 |) -> INode {
     |...
-601 |#cfg(target="js")
-602 |fn diff_props(
-603 |  old : IProps,
-604 |  new : Props,
-605 |  scheduler : &Scheduler,
-606 |  parent : @dom.Element,
-607 |) -> IProps {
+542 |#cfg(target="js")
+543 |fn diff_node(
+544 |  old : INode,
+545 |  new : VNode,
+546 |  scheduler : &Scheduler,
+547 |  captured_link_listener : @dom.Listener,
+548 |  parent : @dom.Node,
+549 |  anchor : @js.Nullable[@dom.Node],
+550 |) -> INode {
     |...
-681 |#cfg(target="js")
-682 |fn diff_children(
-683 |  old : Children[INode],
-684 |  new : Children[VNode],
-685 |  scheduler : &Scheduler,
-686 |  captured_link_listener : @dom.Listener,
-687 |  parent : @dom.Node,
-688 |  anchor : @js.Nullable[@dom.Node],
-689 |) -> Children[INode] {
+608 |#cfg(target="js")
+609 |fn diff_props(
+610 |  old : IProps,
+611 |  new : Props,
+612 |  scheduler : &Scheduler,
+613 |  parent : @dom.Element,
+614 |) -> IProps {
     |...
-770 |#cfg(target="js")
-771 |fn[A, B] Children::map(self : Children[A], f : (A) -> B) -> Children[B] {
+691 |#cfg(target="js")
+692 |fn diff_children(
+693 |  old : Children[INode],
+694 |  new : Children[VNode],
+695 |  scheduler : &Scheduler,
+696 |  captured_link_listener : @dom.Listener,
+697 |  parent : @dom.Node,
+698 |  anchor : @js.Nullable[@dom.Node],
+699 |) -> Children[INode] {
     |...
 780 |#cfg(target="js")
-781 |fn variant_to_js_value(value : @variant.Variant) -> @js.Value {
+781 |fn[A, B] Children::map(self : Children[A], f : (A) -> B) -> Children[B] {
+    |...
+790 |#cfg(target="js")
+791 |fn variant_to_js_value(value : @variant.Variant) -> @js.Value {
     |...
 "" (escaped)
 ```
@@ -226,136 +226,141 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'rabbita\internal\vdom\vdom
   5 |#warnings("-unused_constructor")
   6 |pub enum VNode {
     |...
- 14 |pub impl Eq for VNode with fn equal(a, b) {
+ 19 |let dom_events : Ref[Int32] = { val: 0, }
     |...
- 19 |pub extend VNode with Eq::{equal, not_equal}
+ 26 |pub fn dom_event_count() -> Int32 {
     |...
- 22 |const CAPTURED_LINK_TAG : String = "RABBITA_CAPTURED_LINK"
+ 31 |pub impl Eq for VNode with fn equal(a, b) {
     |...
- 25 |const FRAGMENT_START_MARKER : String = "["
+ 36 |pub extend VNode with Eq::{equal, not_equal}
     |...
- 28 |const FRAGMENT_END_MARKER : String = "]"
+ 39 |const CAPTURED_LINK_TAG : String = "RABBITA_CAPTURED_LINK"
     |...
- 31 |fn rendered_tag(tag : String) -> String {
+ 42 |const FRAGMENT_START_MARKER : String = "["
     |...
- 40 |#cfg(target="js")
- 41 |fn is_captured_link_tag(tag : String) -> Bool {
+ 45 |const FRAGMENT_END_MARKER : String = "]"
     |...
- 46 |fn is_html_void_element(tag : String) -> Bool {
+ 48 |fn rendered_tag(tag : String) -> String {
     |...
- 67 |pub fn VNode::thunk(hash : Int32, f : () -> VNode) -> VNode {
+ 57 |#cfg(target="js")
+ 58 |fn is_captured_link_tag(tag : String) -> Bool {
     |...
- 72 |pub fn VNode::elem(
- 73 |  tag : String,
- 74 |  props : Props,
- 75 |  children : Children[VNode],
- 76 |  namespace_uri? : String,
- 77 |) -> VNode {
+ 63 |fn is_html_void_element(tag : String) -> Bool {
     |...
- 82 |pub fn VNode::text(s : String) -> VNode {
+ 84 |pub fn VNode::thunk(hash : Int32, f : () -> VNode) -> VNode {
     |...
- 87 |pub fn VNode::link(
- 88 |  props : Props,
- 89 |  children : Children[VNode],
- 90 |  escape~ : Bool = false,
- 91 |) -> VNode {
+ 89 |pub fn VNode::elem(
+ 90 |  tag : String,
+ 91 |  props : Props,
+ 92 |  children : Children[VNode],
+ 93 |  namespace_uri? : String,
+ 94 |) -> VNode {
     |...
- 97 |pub fn VNode::fragment(childs : Array[VNode]) -> VNode {
+ 99 |pub fn VNode::text(s : String) -> VNode {
     |...
-102 |pub fn VNode::document(props : Props, head : VNode, body : VNode) -> VNode {
+104 |pub fn VNode::link(
+105 |  props : Props,
+106 |  children : Children[VNode],
+107 |  escape~ : Bool = false,
+108 |) -> VNode {
     |...
-107 |pub(all) enum Children[T] {
+114 |pub fn VNode::fragment(childs : Array[VNode]) -> VNode {
     |...
-114 |#cfg(target="js")
-115 |type Event = @dom.Event
+119 |pub fn VNode::document(props : Props, head : VNode, body : VNode) -> VNode {
     |...
-118 |#cfg(not(target="js"))
-119 |type Event = Unit
+124 |pub(all) enum Children[T] {
     |...
-122 |pub struct Props {
+131 |#cfg(target="js")
+132 |type Event = @dom.Event
     |...
-130 |pub fn Props::new(
-131 |  attrs : Map[String, String],
-132 |  props : Map[String, @variant.Variant],
-133 |  styles : Map[String, String],
-134 |  handlers : Map[String, (Event, &Scheduler) -> Unit],
-135 |) -> Props {
+135 |#cfg(not(target="js"))
+136 |type Event = Unit
     |...
-140 |fn[K : Eq + Hash, V] copy_map(src : Map[K, V]) -> Map[K, V] {
+139 |pub struct Props {
     |...
-149 |pub fn Props::copy(self : Props) -> Props {
+147 |pub fn Props::new(
+148 |  attrs : Map[String, String],
+149 |  props : Map[String, @variant.Variant],
+150 |  styles : Map[String, String],
+151 |  handlers : Map[String, (Event, &Scheduler) -> Unit],
+152 |) -> Props {
+    |...
+157 |fn[K : Eq + Hash, V] copy_map(src : Map[K, V]) -> Map[K, V] {
+    |...
+166 |pub fn Props::copy(self : Props) -> Props {
     |...
 "" (escaped)
 ```
 
 ```mooncram
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'rui\sheet.mbt'
-  3 |pub(all) enum SheetSide {
+  3 |#derive(Debug, Eq)
+  4 |pub(all) enum SheetSide {
     |...
- 11 |pub extend SheetSide with Debug::{to_repr}
+ 12 |pub extend SheetSide with Debug::{to_repr}
     |...
- 14 |pub extend SheetSide with Eq::{equal, not_equal}
+ 15 |pub extend SheetSide with Eq::{equal, not_equal}
     |...
- 17 |const SheetStyle : String = "min-width:0;min-height:0;max-height:100dvh;margin:0;border:0;border-radius:0;box-shadow:0 16px 48px rgb(0 0 0 / 0.2)"
+ 18 |const SheetStyle : String = "min-width:0;min-height:0;max-height:100dvh;margin:0;border:0;border-radius:0;box-shadow:0 16px 48px rgb(0 0 0 / 0.2)"
     |...
- 20 |fn sheet_side_value(side : SheetSide) -> String {
+ 21 |fn sheet_side_value(side : SheetSide) -> String {
     |...
- 30 |fn sheet_side_style(side : SheetSide) -> String {
+ 31 |fn sheet_side_style(side : SheetSide) -> String {
     |...
- 44 |fn sheet_closed_transform(side : SheetSide) -> String {
+ 45 |fn sheet_closed_transform(side : SheetSide) -> String {
     |...
- 58 |pub fn[C : @html.IsChildren] sheet(
- 59 |  id? : String,
- 60 |  class? : String,
- 61 |  title? : String,
- 62 |  hidden? : Bool,
- 63 |  side~ : SheetSide = SheetRight,
- 64 |  open? : Bool,
- 65 |  closedby~ : String = "any",
- 66 |  show_close~ : Bool = true,
- 67 |  close_label~ : String = "Close",
- 68 |  on_close? : @cmd.Emit[String],
- 69 |  on_cancel? : @cmd.Cmd,
- 70 |  attrs? : @html.Attrs,
- 71 |  style~ : Array[String] = [],
- 72 |  children : C,
- 73 |) -> @html.Html {
+ 59 |pub fn[C : @html.IsChildren] sheet(
+ 60 |  id? : String,
+ 61 |  class? : String,
+ 62 |  title? : String,
+ 63 |  hidden? : Bool,
+ 64 |  side~ : SheetSide = SheetRight,
+ 65 |  open? : Bool,
+ 66 |  closedby~ : String = "any",
+ 67 |  show_close~ : Bool = true,
+ 68 |  close_label~ : String = "Close",
+ 69 |  on_close? : @cmd.Emit[String],
+ 70 |  on_cancel? : @cmd.Cmd,
+ 71 |  attrs? : @html.Attrs,
+ 72 |  style~ : Array[String] = [],
+ 73 |  children : C,
+ 74 |) -> @html.Html {
     |...
-126 |pub fn[C : @html.IsChildren] sheet_header(
-127 |  id? : String,
-128 |  class? : String,
-129 |  title? : String,
-130 |  attrs? : @html.Attrs,
-131 |  style~ : Array[String] = [],
-132 |  children : C,
-133 |) -> @html.Html {
+128 |pub fn[C : @html.IsChildren] sheet_header(
+129 |  id? : String,
+130 |  class? : String,
+131 |  title? : String,
+132 |  attrs? : @html.Attrs,
+133 |  style~ : Array[String] = [],
+134 |  children : C,
+135 |) -> @html.Html {
     |...
-148 |pub fn[C : @html.IsChildren] sheet_footer(
-149 |  id? : String,
-150 |  class? : String,
-151 |  title? : String,
-152 |  attrs? : @html.Attrs,
-153 |  style~ : Array[String] = [],
-154 |  children : C,
-155 |) -> @html.Html {
+150 |pub fn[C : @html.IsChildren] sheet_footer(
+151 |  id? : String,
+152 |  class? : String,
+153 |  title? : String,
+154 |  attrs? : @html.Attrs,
+155 |  style~ : Array[String] = [],
+156 |  children : C,
+157 |) -> @html.Html {
     |...
-173 |pub fn[C : @html.IsChildren] sheet_title(
-174 |  id? : String,
-175 |  class? : String,
-176 |  title? : String,
-177 |  attrs? : @html.Attrs,
-178 |  style~ : Array[String] = [],
-179 |  children : C,
-180 |) -> @html.Html {
+175 |pub fn[C : @html.IsChildren] sheet_title(
+176 |  id? : String,
+177 |  class? : String,
+178 |  title? : String,
+179 |  attrs? : @html.Attrs,
+180 |  style~ : Array[String] = [],
+181 |  children : C,
+182 |) -> @html.Html {
     |...
-192 |pub fn[C : @html.IsChildren] sheet_description(
-193 |  id? : String,
-194 |  class? : String,
-195 |  title? : String,
-196 |  attrs? : @html.Attrs,
-197 |  style~ : Array[String] = [],
-198 |  children : C,
-199 |) -> @html.Html {
+194 |pub fn[C : @html.IsChildren] sheet_description(
+195 |  id? : String,
+196 |  class? : String,
+197 |  title? : String,
+198 |  attrs? : @html.Attrs,
+199 |  style~ : Array[String] = [],
+200 |  children : C,
+201 |) -> @html.Html {
     |...
 "" (escaped)
 ```
@@ -364,27 +369,28 @@ $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'rui\sheet.mbt'
 $ moonx '../../../scripts/run-moon-ide.mbtx' outline 'warren\path\sourcetree_path.mbt'
  2 |pub type Path = @p.Path
    |...
- 5 |struct SourcePath(String) derive(Eq, Compare, Hash)
+ 5 |#derive(Eq, Compare, Hash)
+ 6 |struct SourcePath(String)
    |...
- 8 |pub extend SourcePath with Eq::{equal, not_equal}
+ 9 |pub extend SourcePath with Eq::{equal, not_equal}
    |...
-11 |pub extend SourcePath with Compare::{compare, op_ge, op_gt, op_le, op_lt}
+12 |pub extend SourcePath with Compare::{compare, ge, gt, le, lt}
    |...
-14 |pub extend SourcePath with Hash::{hash, hash_combine}
+15 |pub extend SourcePath with Hash::{hash, hash_combine}
    |...
-17 |pub impl Debug for SourcePath with fn to_repr(self) {
+18 |pub impl Debug for SourcePath with fn to_repr(self) {
    |...
-22 |pub extend SourcePath with Debug::{to_repr}
+23 |pub extend SourcePath with Debug::{to_repr}
    |...
-25 |pub fn SourcePath::new(s : String) -> Self {
+26 |pub fn SourcePath::new(s : String) -> Self {
    |...
-30 |pub impl Show for SourcePath with fn output(self, buf) {
+31 |pub impl Show for SourcePath with fn output(self, buf) {
    |...
-35 |pub extend SourcePath with Show::{output, to_string}
+36 |pub extend SourcePath with Show::{output, to_string}
    |...
-38 |pub fn SourcePath::join(a : Self, b : String) -> Self {
+39 |pub fn SourcePath::join(a : Self, b : String) -> Self {
    |...
-43 |pub fn SourcePath::relative(a : Self, base : SourcePath) -> String {
+44 |pub fn SourcePath::relative(a : Self, base : SourcePath) -> String {
    |...
 "" (escaped)
 ```
